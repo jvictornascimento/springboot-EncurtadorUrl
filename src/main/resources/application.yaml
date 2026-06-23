@@ -4,7 +4,7 @@ spring:
   application:
     name: encurtador-url
   cassandra:
-    contact-points: 127.0.0.1
+    contact-points: "${CONTACT_POINT:localhost}"
     port: 9042
     local-datacenter: datacenter1
     keyspace-name: shortener
