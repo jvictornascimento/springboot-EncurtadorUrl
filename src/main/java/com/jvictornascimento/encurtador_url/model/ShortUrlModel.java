@@ -50,7 +50,7 @@ public class ShortUrlModel {
     public String toString() {
         return "ShortUrlModel{" +
                 "shortCode='" + shortCode + '\'' +
-                ", longUrl='" + longUrl + '\'' +
+                ", URL='" + longUrl + '\'' +
                 ", createdAt=" + createdAt +
                 '}';
     }
