@@ -14,4 +14,10 @@ spring:
     connection:
       connect-timeout: 10s
       init-query-timeout: 10s
+  data:
+    redis:
+      cluster:
+        nodes: ${REDIS_CLUSTER_NODES:localhost:6379}
+      connect-timeout: 2s
+
 

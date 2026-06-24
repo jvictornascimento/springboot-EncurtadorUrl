@@ -1,3 +1,6 @@
+include:
+  - docker-compose.redis.yaml
+
 services:
   db-cassandra:
     image: cassandra:5.0
@@ -18,9 +21,13 @@ services:
     build: .
     environment:
       - CONTACT_POINT=db-cassandra
+      - REDIS_CLUSTER_NODES=redis-node-1:6379,redis-node-2:6379,redis-node-3:6379
     depends_on:
       - db-cassandra
+      - redis-cluster-init
     restart: on-failure
+    ports:
+      - 8080:8080
     networks:
       - private_network
 

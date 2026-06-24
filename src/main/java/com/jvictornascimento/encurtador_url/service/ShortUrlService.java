@@ -13,10 +13,12 @@ import java.util.concurrent.ThreadLocalRandom;
 @Service
 public class ShortUrlService {
     private final Hashids hashids;
+    private final SequenceService sequenceService;
     private final ShortUrlRepository repository;
 
-    public ShortUrlService(Hashids hashids, ShortUrlRepository repository) {
+    public ShortUrlService(Hashids hashids, SequenceService sequenceService, ShortUrlRepository repository) {
         this.hashids = hashids;
+        this.sequenceService = sequenceService;
         this.repository = repository;
     }
 
@@ -26,8 +28,7 @@ public class ShortUrlService {
     }
 
     public ShortURLDTO shortenerURL(URLDTO longUrl) {
-        int keyEnconder = ThreadLocalRandom.current().nextInt(1000000, 10000000);
-        var hash = hashids.encode(keyEnconder);
+        var hash = hashids.encode(sequenceService.nextId());
 
         var shortURl = new ShortUrlModel(hash, longUrl.URL(), LocalDateTime.now());
         repository.save(shortURl);

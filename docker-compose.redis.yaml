@@ -1,0 +1,130 @@
+services:
+  redis-node-1:
+    image: redis:7.4
+    container_name: redis-node-1
+    command: >
+      redis-server
+      --port 6379
+      --cluster-enabled yes
+      --cluster-config-file nodes.conf
+      --cluster-node-timeout 5000
+      --appendonly yes
+      --cluster-announce-hostname redis-node-1
+      --cluster-preferred-endpoint-type hostname
+    networks:
+      - private_network
+
+  redis-node-2:
+    image: redis:7.4
+    container_name: redis-node-2
+    command: >
+      redis-server
+      --port 6379
+      --cluster-enabled yes
+      --cluster-config-file nodes.conf
+      --cluster-node-timeout 5000
+      --appendonly yes
+      --cluster-announce-hostname redis-node-2
+      --cluster-preferred-endpoint-type hostname
+    networks:
+      - private_network
+
+  redis-node-3:
+    image: redis:7.4
+    container_name: redis-node-3
+    command: >
+      redis-server
+      --port 6379
+      --cluster-enabled yes
+      --cluster-config-file nodes.conf
+      --cluster-node-timeout 5000
+      --appendonly yes
+      --cluster-announce-hostname redis-node-3
+      --cluster-preferred-endpoint-type hostname
+    networks:
+      - private_network
+
+  redis-node-4:
+    image: redis:7.4
+    container_name: redis-node-4
+    command: >
+      redis-server
+      --port 6379
+      --cluster-enabled yes
+      --cluster-config-file nodes.conf
+      --cluster-node-timeout 5000
+      --appendonly yes
+      --cluster-announce-hostname redis-node-4
+      --cluster-preferred-endpoint-type hostname
+    networks:
+      - private_network
+
+  redis-node-5:
+    image: redis:7.4
+    container_name: redis-node-5
+    command: >
+      redis-server
+      --port 6379
+      --cluster-enabled yes
+      --cluster-config-file nodes.conf
+      --cluster-node-timeout 5000
+      --appendonly yes
+      --cluster-announce-hostname redis-node-5
+      --cluster-preferred-endpoint-type hostname
+    networks:
+      - private_network
+
+  redis-node-6:
+    image: redis:7.4
+    container_name: redis-node-6
+    command: >
+      redis-server
+      --port 6379
+      --cluster-enabled yes
+      --cluster-config-file nodes.conf
+      --cluster-node-timeout 5000
+      --appendonly yes
+      --cluster-announce-hostname redis-node-6
+      --cluster-preferred-endpoint-type hostname
+    networks:
+      - private_network
+
+  redis-cluster-init:
+    image: redis:7.4
+    container_name: redis-cluster-init
+    depends_on:
+      - redis-node-1
+      - redis-node-2
+      - redis-node-3
+      - redis-node-4
+      - redis-node-5
+      - redis-node-6
+    networks:
+      - private_network
+    entrypoint: ["/bin/sh", "-c"]
+    command: >
+      "
+      sleep 10;
+
+      echo 'Criando Redis Cluster...';
+
+      yes yes | redis-cli --cluster create
+      redis-node-1:6379
+      redis-node-2:6379
+      redis-node-3:6379
+      redis-node-4:6379
+      redis-node-5:6379
+      redis-node-6:6379
+      --cluster-replicas 1;
+
+      echo 'Inicializando contador em 62^4 - 1...';
+
+      redis-cli -c -h redis-node-1 -p 6379 SET {shortener}:sequence 14776335 NX;
+
+      echo 'Redis Cluster pronto.';
+      "
+    restart: "no"
+
+networks:
+  private_network:
+    driver: bridge
